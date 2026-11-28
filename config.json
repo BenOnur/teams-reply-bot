@@ -1,0 +1,14 @@
+{
+  "teams_url": "https://teams.microsoft.com",
+  "keywords": [
+    "kt",
+    "kontrol",
+    "acil"
+  ],
+  "reply_text": "kt",
+  "check_interval_seconds": 5,
+  "case_sensitive": false,
+  "headless": false,
+  "user_data_dir": "./browser_profile",
+  "replied_log_file": "./replied_messages.json"
+}

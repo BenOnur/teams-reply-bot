@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+browser_profile/
+replied_messages.json
+.env
+dist/
+build/
+*.spec
