@@ -146,21 +146,30 @@ def main() -> None:
 
     interval = max(2, int(config.get("check_interval_seconds", 5)))
     teams_url = config.get("teams_url", "https://teams.microsoft.com")
+    cdp_url = (config.get("cdp_url") or "").strip()
     headless = bool(config.get("headless", False))
 
     log("Teams Reply Bot başlatılıyor...")
     log(f"Anahtar kelimeler: {config.get('keywords', [])} | Yanıt: '{config.get('reply_text', 'kt')}'")
 
     with sync_playwright() as p:
-        context = p.chromium.launch_persistent_context(
-            user_data_dir=str(profile_dir),
-            headless=headless,
-            viewport={"width": 1280, "height": 800},
-        )
-        page = context.pages[0] if context.pages else context.new_page()
-        page.goto(teams_url, wait_until="domcontentloaded")
+        if cdp_url:
+            log(f"Masaüstü uygulamasına CDP ile bağlanılıyor: {cdp_url}")
+            browser = p.chromium.connect_over_cdp(cdp_url)
+            context = browser.contexts[0]
+            page = context.pages[0] if context.pages else context.new_page()
+            close_on_exit = False
+        else:
+            context = p.chromium.launch_persistent_context(
+                user_data_dir=str(profile_dir),
+                headless=headless,
+                viewport={"width": 1280, "height": 800},
+            )
+            page = context.pages[0] if context.pages else context.new_page()
+            page.goto(teams_url, wait_until="domcontentloaded")
+            close_on_exit = True
 
-        log("Teams Web açıldı. İlk seferse giriş yapıp dinlemek istediğiniz ekip kanalını/sohbeti açın.")
+        log("Teams hazır. Dinlemek istediğiniz ekip kanalını/sohbeti açın.")
         log("Dinleme aktif. Durdurmak için Ctrl+C yapabilirsiniz.")
 
         try:
@@ -170,7 +179,8 @@ def main() -> None:
         except KeyboardInterrupt:
             log("Bot kullanıcı tarafından durduruldu.")
         finally:
-            context.close()
+            if close_on_exit:
+                context.close()
 
 
 if __name__ == "__main__":

@@ -37,3 +37,6 @@ python bot.py
 1. Açılan tarayıcıda Teams hesabınızla giriş yapın.
 2. Dinlemek istediğiniz ekip kanalını veya sohbeti açın.
 3. Bot, belirlediğiniz kelimeleri içeren yeni mesajları gördüğünde otomatik olarak alıntılayıp `reply_text` değerini gönderir.
+
+### Masaüstü Uygulamasına Doğrudan Bağlanma (Opsiyonel)
+Teams masaüstü uygulamasını `--remote-debugging-port=9222` parametresiyle başlatıp `config.json` içinde `"cdp_url": "http://localhost:9222"` yazarsanız, bot doğrudan açık olan masaüstü uygulamasına bağlanır. (Aksi halde arka planda Teams Web üzerinden aynı hesapla çalışır; masaüstü uygulamasından kullanmaya devam edebilirsiniz.)
