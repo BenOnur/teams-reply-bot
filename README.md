@@ -22,6 +22,7 @@ playwright install chromium
   "teams_url": "https://teams.microsoft.com",
   "keywords": ["kt", "kontrol", "acil"],
   "reply_text": "kt",
+  "reply_delay_ms": 1000,
   "check_interval_seconds": 5,
   "case_sensitive": false,
   "headless": false

@@ -98,6 +98,7 @@ def reply_to_message(page: Page, msg_locator, reply_text: str) -> bool:
 def scan_and_reply(page: Page, config: dict, replied: set[str], replied_path: Path) -> None:
     keywords = config.get("keywords", [])
     reply_text = config.get("reply_text", "kt")
+    reply_delay_ms = max(0, int(config.get("reply_delay_ms", 0)))
     case_sensitive = bool(config.get("case_sensitive", False))
 
     messages = page.locator(
@@ -130,6 +131,9 @@ def scan_and_reply(page: Page, config: dict, replied: set[str], replied_path: Pa
             continue
 
         log(f"Anahtar kelime yakalandı ('{matched_kw}'): {text[:60]!r}")
+        if reply_delay_ms > 0:
+            log(f"Yanıt için {reply_delay_ms} ms bekleniyor...")
+            page.wait_for_timeout(reply_delay_ms)
         if reply_to_message(page, msg, reply_text):
             replied.add(msg_id)
             save_replied(replied_path, replied)
